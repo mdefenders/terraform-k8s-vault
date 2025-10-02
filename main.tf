@@ -13,7 +13,7 @@ resource "oci_identity_dynamic_group" "oke_nodes_dynamic_group" {
 
 resource "oci_identity_policy" "oke_instance_policy" {
   compartment_id = var.compartment_id
-  name           = "OKE-InstancePrincipal-ReadVault"
+  name           = var.identity_policy_name
   description    = "Allow OKE nodes to read secrets from Vault"
   statements     = [
     "Allow dynamic-group 'Default'/'${var.dynamic_group_name}' to use secret-family in tenancy"
