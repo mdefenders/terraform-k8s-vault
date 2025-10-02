@@ -14,9 +14,12 @@ variable "vault_type" {
 variable "dynamic_group_name" {
   description = "The name of the dynamic group for OKE nodes"
   type        = string
-  default     = "OKE-Nodes-DynamicGroup"
 }
 variable "cluster_ocid" {
   description = "The OCID of the OKE cluster"
+  type        = string
+}
+variable "identity_policy_name" {
+  description = "The name of the identity policy"
   type        = string
 }
